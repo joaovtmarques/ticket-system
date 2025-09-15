@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand Colors - Placeholder for your palette */
+  --brand: 59 130 246;       /* blue-500 */
+  --brand-50: 239 246 255;   /* blue-50 */
+  --brand-100: 219 234 254;  /* blue-100 */
+  --brand-200: 191 219 254;  /* blue-200 */
+  --brand-300: 147 197 253;  /* blue-300 */
+  --brand-400: 96 165 250;   /* blue-400 */
+  --brand-500: 59 130 246;   /* blue-500 */
+  --brand-600: 37 99 235;    /* blue-600 */
+  --brand-700: 29 78 216;    /* blue-700 */
+  --brand-800: 30 64 175;    /* blue-800 */
+  --brand-900: 30 58 138;    /* blue-900 */
+
+  /* Text Colors */
+  --ink: 15 23 42;           /* slate-900 */
+  --ink-light: 71 85 105;    /* slate-600 */
+  --ink-lighter: 148 163 184; /* slate-400 */
+
+  /* Background Colors */
+  --bg: 255 255 255;         /* white */
+  --bg-muted: 248 250 252;   /* slate-50 */
+  --bg-card: 255 255 255;    /* white */
+
+  /* Status Colors */
+  --status-pending: 161 161 170;     /* zinc-400 */
+  --status-progress: 59 130 246;     /* blue-500 */
+  --status-resolved: 34 197 94;      /* green-500 */
+  --status-unresolved: 239 68 68;    /* red-500 */
+
+  /* Urgency Colors */
+  --urgency-normal: 148 163 184;     /* slate-400 */
+  --urgency-important: 245 158 11;   /* amber-500 */
+  --urgency-urgent: 249 115 22;      /* orange-500 */
+  --urgency-critical: 239 68 68;     /* red-500 */
+
+  /* Semantic Colors */
+  --success: 34 197 94;      /* green-500 */
+  --warning: 245 158 11;     /* amber-500 */
+  --error: 239 68 68;        /* red-500 */
+  --info: 59 130 246;        /* blue-500 */
+
+  /* Base shadcn/ui variables */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+  --radius: 1rem;
+}
+
+.dark {
+  /* Brand Colors remain same for dark mode */
+  
+  /* Dark Mode Backgrounds */
+  --bg: 9 9 11;              /* zinc-900 */
+  --bg-muted: 24 24 27;      /* zinc-800 */
+  --bg-card: 39 39 42;       /* zinc-700 */
+
+  /* Dark Mode Text */
+  --ink: 244 244 245;        /* zinc-100 */
+  --ink-light: 161 161 170;  /* zinc-400 */
+  --ink-lighter: 113 113 122; /* zinc-500 */
+
+  /* shadcn/ui dark mode variables */
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+@layer components {
+  .gradient-brand {
+    @apply bg-gradient-to-r from-brand-500 to-brand-600;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20;
+  }
+}

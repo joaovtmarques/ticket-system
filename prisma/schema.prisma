@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id               String    @id @default(cuid())
+  name             String
+  email            String    @unique
+  callSign         String
+  companyOrSection String
+  rank             Rank
+  passwordHash     String
+  role             Role      @default(USER)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  accounts         Account[]
+  sessions         Session[]
+  tickets          Ticket[]
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Category {
+  id        String       @id @default(cuid())
+  name      String       @unique
+  type      CategoryType
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  tickets   Ticket[]
+}
+
+model Ticket {
+  id          String        @id @default(cuid())
+  code        Int           @unique @default(autoincrement())
+  title       String
+  description String
+  urgency     Urgency       @default(NORMAL)
+  urgencyNote String?
+  status      TicketStatus  @default(EM_ANALISE)
+  userId      String
+  categoryId  String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  closedAt    DateTime?
+  category    Category      @relation(fields: [categoryId], references: [id])
+  user        User          @relation(fields: [userId], references: [id])
+  images      TicketImage[]
+}
+
+model TicketImage {
+  id         String   @id @default(cuid())
+  url        String
+  filename   String
+  ticketId   String
+  uploadedAt DateTime @default(now())
+  ticket     Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum CategoryType {
+  PROBLEM
+  SUPPORT
+  OTHER
+}
+
+enum Urgency {
+  NORMAL
+  IMPORTANTE
+  URGENTE
+  URGENTISSIMO
+}
+
+enum TicketStatus {
+  EM_ANALISE
+  EM_ANDAMENTO
+  RESOLVIDO
+  NAO_RESOLVIDO
+}
+
+enum Rank {
+  CEL
+  TEN_CEL
+  MAJ
+  CAP
+  TEN_1
+  TEN_2
+  STEN
+  SGT_1
+  SGT_2
+  SGT_3
+  CB
+  SD_EP
+  SD_EV
+}
