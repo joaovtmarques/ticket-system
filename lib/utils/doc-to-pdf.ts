@@ -64,7 +64,7 @@ export async function GET() {
     const outputPath = path.join(outputDir, 'SERVIÇO.pdf');
 
     await new Promise<void>((resolve, reject) => {
-      docxConverter(tempDocx, outputPath, (err: any, result: any) => {
+      docxConverter(tempDocx, outputPath, (err: any) => {
         if (err) reject(err);
         else resolve();
       });

@@ -1,7 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { TicketCard } from '@/components/tickets/ticket-card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -37,10 +43,12 @@ export default function UserHistoryPage() {
         throw new Error('Failed to fetch tickets');
       }
       const data = await response.json();
-      setTickets(data.map((ticket: any) => ({
-        ...ticket,
-        createdAt: new Date(ticket.createdAt),
-      })));
+      setTickets(
+        data.map((ticket: any) => ({
+          ...ticket,
+          createdAt: new Date(ticket.createdAt),
+        }))
+      );
     } catch (error) {
       toast.error('Erro ao carregar histórico');
     } finally {
@@ -48,10 +56,11 @@ export default function UserHistoryPage() {
     }
   };
 
-  const filteredTickets = tickets.filter(ticket =>
-    ticket.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    ticket.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    ticket.category.name.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredTickets = tickets.filter(
+    (ticket) =>
+      ticket.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      ticket.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      ticket.category.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   if (isLoading) {
@@ -59,7 +68,9 @@ export default function UserHistoryPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold">Histórico de Tickets</h1>
-          <p className="text-muted-foreground">Acompanhe todas as suas solicitações</p>
+          <p className="text-muted-foreground">
+            Acompanhe todas as suas solicitações
+          </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
@@ -80,7 +91,9 @@ export default function UserHistoryPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold">Histórico de Tickets</h1>
-        <p className="text-muted-foreground">Acompanhe todas as suas solicitações</p>
+        <p className="text-muted-foreground">
+          Acompanhe todas as suas solicitações
+        </p>
       </div>
 
       <Card>
@@ -107,7 +120,9 @@ export default function UserHistoryPage() {
         <Card>
           <CardContent className="p-12 text-center">
             <p className="text-muted-foreground">
-              {searchTerm ? 'Nenhum ticket encontrado para sua pesquisa.' : 'Você ainda não possui tickets.'}
+              {searchTerm
+                ? 'Nenhum ticket encontrado para sua pesquisa.'
+                : 'Você ainda não possui tickets.'}
             </p>
           </CardContent>
         </Card>

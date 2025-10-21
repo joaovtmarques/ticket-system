@@ -1,6 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { Server as NetServer } from 'http';
 import { Server as SocketIOServer } from 'socket.io';
+import type { Socket } from 'net';
 
 export const config = {
   api: {
@@ -8,12 +9,15 @@ export const config = {
   },
 };
 
-interface NextApiResponseWithSocket extends NextApiResponse {
-  socket: {
-    server: NetServer & {
-      io?: SocketIOServer;
-    };
+// Corrige o tipo do socket sem quebrar o NextApiResponse original
+interface SocketWithIO extends Socket {
+  server: NetServer & {
+    io?: SocketIOServer;
   };
+}
+
+interface NextApiResponseWithSocket extends NextApiResponse {
+  socket: SocketWithIO;
 }
 
 export default function SocketHandler(
@@ -22,6 +26,7 @@ export default function SocketHandler(
 ) {
   console.log('🔌 Socket.IO API route called');
 
+  // Garantir que `io` exista apenas uma vez
   if (!res.socket.server.io) {
     console.log('🚀 Iniciando servidor Socket.IO...');
 
@@ -54,13 +59,15 @@ export default function SocketHandler(
       socket.emit('connected', { message: 'Conectado ao servidor' });
     });
 
-    // Disponibilizar globalmente para uso nas APIs
-    global.io = io;
     res.socket.server.io = io;
     console.log('✅ Socket.IO server inicializado com sucesso');
   } else {
     console.log('✅ Socket.IO já está inicializado');
   }
 
-  res.status(200).json({ success: true, message: 'Socket.IO initialized' });
+  // ✅ Forçar o tipo de retorno correto
+  return (res.status(200) as NextApiResponse).json({
+    success: true,
+    message: 'Socket.IO initialized',
+  });
 }

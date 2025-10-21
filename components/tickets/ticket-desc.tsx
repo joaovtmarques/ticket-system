@@ -150,7 +150,7 @@ export function TicketDesc() {
             </div>
           )}
 
-          {Array.isArray(ticket?.images) && ticket?.images.length > 0 && (
+          {Array.isArray(ticket?.images) && ticket!.images.length > 0 && (
             <div className="mt-6">
               <h4 className="text-sm font-semibold mb-2">Imagens anexadas:</h4>
               <div className="grid grid-cols-2 gap-3">
@@ -164,7 +164,7 @@ export function TicketDesc() {
                       className="block"
                     >
                       <img
-                        src={img.url}
+                        src={`/api/uploads/${img.filename}`}
                         alt={img.filename}
                         className="rounded-md border w-full object-cover max-h-40 hover:opacity-80 transition"
                       />

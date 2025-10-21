@@ -31,9 +31,9 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
 
         // Primeiro, inicializar o servidor Socket.IO
         await fetch('/api/socket/io');
-        
+
         // Aguardar um pouco para o servidor inicializar
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        await new Promise((resolve) => setTimeout(resolve, 1000));
 
         const socketUrl = window.location.origin;
         console.log('🔌 Conectando em:', socketUrl);
@@ -51,7 +51,7 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
 
         socketInstance.on('connect', () => {
           setIsConnected(true);
-          console.log('✅ Conectado ao Socket.IO - ID:', socketInstance.id);
+          console.log('✅ Conectado ao Socket.IO - ID:', socketInstance!.id);
         });
 
         socketInstance.on('disconnect', (reason) => {

@@ -12,8 +12,17 @@ const senhasSped = [
   'selva123',
   'guarani123',
   'araguaia123',
-  'bope123',
+  'infantaria123',
   'xingu123',
+  'infiltra123',
+  'sufae123',
+  'precede123',
+  'caatinga123',
+  'aguia123',
+  'dragao123',
+  'ipiranga123',
+  'exercito123',
+  'militar123',
 ];
 
 function pickRandomPasswords(senhas: string[], quantidade: number): string[] {

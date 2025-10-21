@@ -9,7 +9,14 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { toast } from 'sonner';
 import { loginSchema, LoginInput } from '@/lib/validations/auth';
 import { Eye, EyeOff, LogIn } from 'lucide-react';
@@ -19,7 +26,7 @@ export function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const from = searchParams.get('from') || '/user/dashboard';
+  const from = searchParams!.get('from') || '/user/dashboard';
 
   const {
     register,
@@ -57,7 +64,9 @@ export function LoginForm() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
       <Card className="w-full max-w-md bg-card/95 backdrop-blur-sm border-border/50">
         <CardHeader className="text-center space-y-2">
-          <CardTitle className="text-2xl font-bold">Entrar no Sistema</CardTitle>
+          <CardTitle className="text-2xl font-bold">
+            Entrar no Sistema
+          </CardTitle>
           <CardDescription>
             Acesse o sistema de tickets da Seção de Informática
           </CardDescription>
@@ -74,7 +83,9 @@ export function LoginForm() {
                 className={errors.email ? 'border-destructive' : ''}
               />
               {errors.email && (
-                <p className="text-sm text-destructive">{errors.email.message}</p>
+                <p className="text-sm text-destructive">
+                  {errors.email.message}
+                </p>
               )}
             </div>
             <div className="space-y-2">
@@ -94,11 +105,17 @@ export function LoginForm() {
                   className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
                 </Button>
               </div>
               {errors.password && (
-                <p className="text-sm text-destructive">{errors.password.message}</p>
+                <p className="text-sm text-destructive">
+                  {errors.password.message}
+                </p>
               )}
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
@@ -116,7 +133,10 @@ export function LoginForm() {
         <CardFooter className="justify-center">
           <p className="text-sm text-muted-foreground">
             Não possui cadastro?{' '}
-            <Link href="/auth/register" className="text-primary hover:underline">
+            <Link
+              href="/auth/register"
+              className="text-primary hover:underline"
+            >
               Faça seu cadastro
             </Link>
           </p>

@@ -18,7 +18,7 @@ interface TicketCardProps {
     description: string;
     urgency: string;
     status: string;
-    createdAt: Date;
+    createdAt: Date | string;
     user: { name: string; email: string };
     category: { name: string };
     _count: { images: number };
@@ -33,7 +33,7 @@ export function TicketCard({ ticket, showUser = false }: TicketCardProps) {
         <div className="flex items-start justify-between">
           <div className="space-y-1">
             <Badge variant="outline" className="text-xs font-mono">
-              {formatTicketCode(ticket.code, ticket.createdAt)}
+              {formatTicketCode(ticket.code, new Date(ticket.createdAt))}
             </Badge>
             <h3 className="font-semibold line-clamp-1 text-left">
               {ticket.title}
@@ -55,7 +55,7 @@ export function TicketCard({ ticket, showUser = false }: TicketCardProps) {
           {showUser && (
             <div className="flex items-center space-x-1">
               <User className="w-3 h-3" />
-              <span>{ticket.user.name}</span>
+              <span className="line-clamp-1">{ticket.user.name}</span>
             </div>
           )}
           <div className="flex items-center space-x-1">
@@ -74,7 +74,7 @@ export function TicketCard({ ticket, showUser = false }: TicketCardProps) {
       <CardFooter className="pt-3 border-t border-border/50">
         <div className="flex items-center space-x-1 text-xs text-muted-foreground">
           <Calendar className="w-3 h-3" />
-          <span>{formatRelativeTime(ticket.createdAt)}</span>
+          <span>{formatRelativeTime(new Date(ticket.createdAt))}</span>
         </div>
       </CardFooter>
     </Card>

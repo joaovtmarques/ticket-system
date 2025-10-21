@@ -6,4 +6,10 @@ declare global {
   var __io_initialized: boolean | undefined;
 }
 
+declare module 'mime' {
+  export function getType(filePath: string): string | null;
+}
+
+const mimeType = mime.getType(filePath) || 'application/octet-stream';
+
 export {};
